@@ -1,40 +1,627 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Great Highland Bagpipe — Explorer</title>
-<style>
-:root{--ink:#2a2018;--walnut:#5b3a29;--accent:#a64b2a;--rule:#e7ddcc;--paper:#fcfaf5;--muted:#8a7d6b;--mono:ui-monospace,Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.55}
-.wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px}
-header h1{font-size:30px;margin:.2em 0 .1em}.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
-.status{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 18px}
-section{margin:30px 0;padding-top:18px;border-top:1px solid var(--rule)}
-section h2{font-size:20px;color:var(--walnut);margin:.2em 0 .6em}
-p.intro{font-size:17px}
-.wf-frame{width:100%;height:660px;border:1px solid var(--rule);border-radius:8px;background:#fff;margin:6px 0}
-.wf-actions{margin:6px 0}
-.btn{display:inline-block;padding:7px 14px;border-radius:6px;text-decoration:none;font-family:var(--mono);font-size:13px;background:#efe7d8;color:var(--walnut)}
-.btn.primary{background:var(--accent);color:#fff}
-ul.files{font-family:var(--mono);font-size:14px;columns:2;gap:24px}
-ul.files a{color:var(--walnut)}
-.muted{color:var(--muted);font-size:13px}
-footer{margin-top:44px;color:var(--muted);font-size:12px;font-family:var(--mono)}
-</style></head>
-<body><div class="wrap">
-<header><span class="eyebrow">Instrument Explorer</span><h1>Great Highland Bagpipe</h1>
-<p class="status">Status: concept packet</p></header>
-<p class="intro">Build a first-pass engineering packet for a complete Great Highland Bagpipe set that exposes the system interactions: chanter bore and reed, drones and drone reeds, bag pressure, stocks, blowpipe valve, tuning slides, sourcing, maintenance, and validation. The goal is not to claim a finished concert-grade set from formulas alone; it is to define the measured build loop that gets from workbook geometry to a playable, serviceable prototype.</p>
-<section id="wolfram"><h2><span class="eyebrow">Run it — Wolfram Cloud</span>Interactive acoustic model</h2>
-<div class="wf-actions"><a class="btn primary" href="https://www.wolframcloud.com/obj/wrfcoin/Musical_Instruments/woodwinds/great-highland-bagpipe/great-highland-bagpipe-starter.wl" target="_blank" rel="noopener">&#8599; Open full interactive model</a></div><iframe class="wf-frame" src="https://www.wolframcloud.com/obj/wrfcoin/Musical_Instruments/woodwinds/great-highland-bagpipe/great-highland-bagpipe-starter.wl" title="Interactive Wolfram model" loading="lazy"></iframe><p class="muted">Live interactive acoustic model (Wolfram Cloud, Public-Execute). Drag the sliders; every value is computed from <strong>estimate placeholders</strong> — pending measurement, not fabrication authority.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="hz-study" content="authored"><title>Great Highland bagpipe · Heifer Zephyr</title>
+<style>:root {
+  --ink: #182f2c;
+  --sea: #11675e;
+  --rust: #994121;
+  --rule: #c6ccc0;
+  --page: #faf8f2;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    clamp(17px, 1.4vw, 20px)/1.55 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+main,
+header,
+footer {
+  width: min(90%, 1080px);
+  margin: auto;
+}
+header,
+footer,
+nav,
+.controls {
+  display: flex;
+  gap: 1em;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 20px 0;
+  font:
+    600 15px/1.4 Arial,
+    sans-serif;
+}
+header {
+  border-bottom: 1px solid var(--ink);
+}
+a {
+  color: var(--sea);
+  text-underline-offset: 0.23em;
+}
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  line-height: 1.06;
+  text-wrap: balance;
+  margin: 0.3em 0;
+}
+h1 {
+  font-size: clamp(2.35rem, 5.5vw, 4.7rem);
+  letter-spacing: -0.044em;
+}
+h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.55rem);
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 1.38em;
+}
+p {
+  max-width: 70ch;
+  margin: 0.7em 0;
+}
+small,
+figcaption,
+label,
+output,
+button,
+table,
+.tag,
+summary,
+input,
+select,
+.links {
+  font:
+    15px/1.48 Arial,
+    sans-serif;
+}
+.tag {
+  display: block;
+  color: var(--rust);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+section {
+  padding: clamp(25px, 4vw, 56px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.lead {
+  font-size: 1.22em;
+  color: var(--sea);
+  max-width: 38ch;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+figure {
+  margin: 0;
+}
+figure img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
+  background: #efede5;
+}
+figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+}
+button,
+.button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.65em 1em;
+  border-radius: 4px;
+  background: var(--sea);
+  color: white;
+  border: 0;
+  text-decoration: none;
+  font:
+    600 15px/1.4 Arial,
+    sans-serif;
+}
+input,
+select {
+  display: block;
+  max-width: 100%;
+  padding: 0.6em;
+  border: 1px solid #59746a;
+  border-radius: 3px;
+  background: white;
+  color: var(--ink);
+  accent-color: var(--sea);
+}
+input[type="range"] {
+  padding: 0;
+  width: 100%;
+  margin: 16px 0;
+}
+.controls {
+  justify-content: start;
+  margin: 20px 0;
+}
+.controls label {
+  flex: 1 1 135px;
+}
+.controls input {
+  width: 100%;
+}
+.panel,
+aside {
+  padding: clamp(15px, 3vw, 32px);
+  background: #eeeade;
+  margin: 20px 0;
+}
+aside {
+  border-left: 4px solid var(--rust);
+}
+output {
+  display: block;
+  font-weight: bold;
+  color: var(--sea);
+}
+.chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  font: 16px Arial;
+}
+.chart i {
+  display: block;
+  height: 16px;
+  background: var(--sea);
+}
+.chart i:last-child {
+  background: var(--rust);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+th {
+  font-weight: bold;
+  color: var(--sea);
+}
+.blank td {
+  height: 42px;
+}
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.links a {
+  padding: 0.65em 0;
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+details {
+  margin: 16px 0;
+}
+.print {
+  display: none;
+}
+@media (max-width: 740px) {
+  .split {
+    display: block;
+  }
+  .split figure {
+    margin-top: 22px;
+  }
+  table {
+    font-size: 13px;
+  }
+  header {
+    gap: 10px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .wide {
+    display: block;
+    overflow: auto;
+  }
+}
+@page {
+  size: letter;
+  margin: 0.6in;
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+    font:
+      12pt/1.36 Georgia,
+      serif;
+  }
+  header,
+  footer,
+  .screen,
+  button,
+  .button,
+  nav {
+    display: none !important;
+  }
+  main {
+    width: 100%;
+  }
+  .print {
+    display: block;
+  }
+  section {
+    border: none;
+    padding: 0;
+    break-after: page;
+  }
+  section:last-of-type {
+    break-after: auto;
+  }
+  h1 {
+    font-size: 29pt;
+  }
+  h2 {
+    font-size: 21pt;
+  }
+  h3 {
+    font-size: 16pt;
+  }
+  p {
+    max-width: none;
+  }
+  table {
+    font-size: 10pt;
+  }
+  th,
+  td {
+    padding: 5pt 3pt;
+    border-color: #777;
+  }
+  .blank td {
+    height: 28pt;
+  }
+  aside,
+  .panel {
+    padding: 9pt;
+    margin: 10pt 0;
+    border: 1px solid #777;
+  }
+  .tag {
+    font-size: 9pt;
+    color: black;
+  }
+  small {
+    font-size: 10pt;
+  }
+  .lead {
+    font-size: 15pt;
+    max-width: none;
+  }
+  svg {
+    max-height: 2.35in;
+  }
+  .printline {
+    border-bottom: 1px solid black;
+    height: 27pt;
+  }
+}
+h3 {
+  margin-top: 1em;
+}
+section > .split + p,
+section > .split + h3 {
+  margin-top: 1.3em;
+}
+section nav {
+  justify-content: start;
+}
+@media print {
+  .split {
+    display: block;
+  }
+  h3 {
+    margin-top: 0.7em;
+  }
+  .model figure {
+    max-width: 4.8in;
+    margin: auto;
+  }
+  .model h2 {
+    font-size: 19pt;
+  }
+  .model p {
+    font-size: 11pt;
+  }
+  .model h3 {
+    font-size: 14pt;
+  }
+  .model .printline {
+    height: 20pt;
+  }
+}
+.spec {
+  border-top: 1px solid var(--rule);
+  margin-top: 1em;
+  padding-top: 1em;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 1em;
+  margin: 10px 0;
+}
+dt {
+  font:
+    14px/1.4 Arial,
+    sans-serif;
+  color: var(--sea);
+}
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2em;
+}
+@media print {
+  .spec {
+    padding-top: 4px;
+    margin: 5pt 0;
+  }
+  dl {
+    margin: 4pt 0;
+  }
+  dd {
+    font-size: 12pt;
+  }
+  dt {
+    font-size: 9pt;
+  }
+}
+.detail {
+  margin: 1.25em 0;
+  border-top: 1px solid var(--rule);
+}
+.detail svg {
+  max-height: 230px;
+}
+@media print {
+  .detail {
+    margin: 6pt 0;
+  }
+  .detail p {
+    font-size: 10pt;
+  }
+  .detail svg {
+    max-height: 1.2in;
+  }
+  .detail figcaption {
+    font-size: 9pt;
+  }
+  section:has(.detail) .printline {
+    height: 16pt;
+  }
+  section:has(.detail) .blank td {
+    height: 20pt;
+  }
+}
+</style></head><body>
+<header>Heifer Zephyr<nav><a href="README.md">Project notes</a><a class="button" href="bench-study.pdf">Workshop study · PDF</a></nav></header>
+<main><section id="trial"><div class="split"><div>
+<span class="tag">Woodwind / 01 · Prototype study</span>
+<h1>Great Highland bagpipe</h1><p class="lead">Can four reeds share one steady supply of air?</p><p>Start with a single tenor drone. Its sliding joint gives a reversible way to explore pitch before cutting a second set of parts. The chanter carries the tune while two tenors and a bass hold the background notes.</p>
+<nav class="screen"><a href="#pitch">Try the tuning model</a><a href="#files">Design files</a></nav></div><figure class="screen"><img src="data:image/webp;base64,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" alt="Piper with Great Highland bagpipe"><figcaption>Piper with Great Highland bagpipe · <a href="https://commons.wikimedia.org/wiki/File:HighlandersPiperMajor.jpg">Chris 73</a> · public domain · WebP copy</figcaption></figure></div>
+<h3>At the bench</h3><p>Bring the chanter and first tenor into tune separately. Open both, then add the other tenor and finally the bass. Record bag pressure and pitch at each step. A note that drifts only when another pipe starts points to a shared air problem worth investigating.</p>
+<div class="print"><p>Builder __________________ &nbsp; Date ___________ &nbsp; Sample ______________</p>
+<table class="blank"><tr><th>Trial</th><th>Setting or part</th><th>Tenor pitch (Hz)</th><th>What changed?</th></tr>
+<tr><td>A</td><td></td><td></td><td></td></tr><tr><td>B</td><td></td><td></td><td></td></tr><tr><td>A again</td><td></td><td></td><td></td></tr></table>
+<h3>Sketch the setup</h3><div class="printline"></div><div class="printline"></div>
+<p>What would you change on the next sample?</p><div class="printline"></div><div class="printline"></div>
+<small>Heifer Zephyr · Tony Koop · Prototype trial · Physical results pending</small></div>
+</section><section id="air">
+<span class="tag">Great Highland bagpipe · 02 / Air supply</span>
+<h2>One inlet, four sounding pipes</h2>
+<p>The bag stores air between breaths. A valve keeps it from escaping through the blowpipe. Arm pressure keeps the reeds sounding while the player takes another breath. Each pipe fits into a socket called a stock.</p>
+<figure>
+<svg viewBox="0 0 560 222" role="img" aria-label="Air flows from a blowpipe through a one-way valve into the bag, then splits among four reeds.">
+<g fill="none" stroke="#146358" stroke-width="3"><path d="M10 113H130M231 113H270V32H330M270 85H330M270 113V190H330M270 138H330"/><path d="M104 104L114 113L104 122M116 103V123"/></g>
+<rect x="130" y="53" width="101" height="121" rx="42" fill="#176259"/>
+<g font-family="Arial" font-size="17" fill="#14372e"><text x="12" y="97">Blowpipe</text><text x="53" y="143">Valve</text><text x="165" y="119" fill="white">Bag</text>
+<g fill="#994121"><circle cx="330" cy="32" r="6"/><circle cx="330" cy="85" r="6"/><circle cx="330" cy="138" r="6"/><circle cx="330" cy="190" r="6"/></g>
+<text x="348" y="37">Chanter · double reed</text><text x="348" y="90">Tenor I · single reed</text><text x="348" y="143">Tenor II · single reed</text><text x="348" y="195">Bass · single reed</text></g></svg>
+<figcaption>Each dot marks a reed. The two tenor pipes should agree in pitch. The bass is an octave below them.</figcaption></figure>
+<h3>Check the reservoir first</h3>
+<p>Use a ready-made bag with five compatible stocks, a valved blowpipe, matching plugs and a low-pressure gauge with an adapter. Follow the bag maker’s fitting instructions. Close the sounding outlets and connect the gauge at one of them. Use breath only. Record the reading when you stop blowing and again after ten seconds with the bag supported in the same way.</p>
+<p>If the reading falls quickly, check the valve, plugs, gauge connection and stock seals one at a time. Repeat before fitting reeds. Changing arm load between readings can imitate a leak.</p>
+<table class="blank"><tr><th>Trial</th><th>Start · in H₂O</th><th>10 s · in H₂O</th><th>Change made</th></tr><tr><td>First seal</td><td></td><td></td><td></td></tr><tr><td>Retest</td><td></td><td></td><td></td></tr></table>
 </section>
-<section id="files"><h2>Build packet</h2>
-<ul class="files"><li><a href="design.md" target="_blank">design.md</a></li><li><a href="bom.csv" target="_blank">bom.csv</a></li><li><a href="cut-list.csv" target="_blank">cut-list.csv</a></li><li><a href="visual-output-register.csv" target="_blank">visual-output-register.csv</a></li><li><a href="validation.csv" target="_blank">validation.csv</a></li><li><a href="sourcing.csv" target="_blank">sourcing.csv</a></li><li><a href="family-spec.csv" target="_blank">family-spec.csv</a></li><li><a href="risks.md" target="_blank">risks.md</a></li></ul></section>
-<footer>Generated by wolfram-cloud-sync/generate_explorer.py · great-highland-bagpipe</footer>
+<section id="pitch">
+<span class="tag">Great Highland bagpipe · 03 / Pitch</span>
+<h2>Two tenors in unison</h2>
+<p>Start from the chanter’s low A. The workbook chooses 480 Hz. Divide by two for either tenor and by four for the bass. Compare these targets with one measured note at a time.</p>
+<div class="screen panel">
+<label for="ref">Chanter low A · <b id="hz">480</b> Hz</label><input type="range" min="440" max="500" value="480" id="ref">
+<div class="controls"><label>Pipe<select id="pipe"><option value="2">Tenor</option><option value="4">Bass</option><option value="1">Chanter low A</option></select></label><label>Tuner reading · Hz<input id="tuner" type="number" min="0" step="any" placeholder="Enter a reading"></label></div>
+<output id="tuning" aria-live="polite"></output>
+<p><small>Pitch error in cents = 1200 × log₂(measured Hz ÷ target Hz). Positive means sharp.</small></p>
 </div>
-<section id="concept-images">
-  <h2>Concept Images</h2>
-  <figure><img src="images/hero-render.png" alt="Great Highland Bagpipe — concept hero render" loading="lazy"></figure>
-  <figure><img src="images/family-group.png" alt="Great Highland Bagpipe — family group render" loading="lazy"></figure>
-  <figure><img src="images/macro/hemped-tuning-slide.png" alt="Great Highland Bagpipe — macro detail: hemped tuning slide" loading="lazy"></figure>
+<table><tr><th>Voice</th><th>Target · Hz</th><th>Ideal air length · in</th><th>Wood · in</th></tr>
+<tr><td>Low A</td><td id="chan">480</td><td id="cl">14.073</td><td>14½</td></tr>
+<tr><td>Each tenor</td><td id="ten">240</td><td id="tl">14.073</td><td>8 + 9</td></tr>
+<tr><td>Bass</td><td id="bass">120</td><td id="bl">28.146</td><td>8 + 15 + 9</td></tr></table>
+<h3>Why the first two lengths match</h3>
+<p>At 13,510 inches per second, the workbook models the conical chanter as half a wavelength and a cylindrical drone as a quarter. Halving the frequency doubles the wavelength. A quarter of that longer wave gives the same 14.073 inches.</p>
+<aside>These are acoustic lengths. The stock dimensions include sections that overlap. Reed seats, steps and the tuning chamber affect the sounding length. Subtracting 14.073 from 17 cannot tell you where to cut the slide.</aside>
+<h3>Chanter intervals</h3>
+<p>Use the workbook’s ratios as listening targets. Hold the reed and pressure steady before comparing fingerings. The archived hole diagram shows order only. Do not trace it as a drilling pattern.</p>
+<table><tr><th>Note</th><th>Low G</th><th>Low A</th><th>B</th><th>C♯</th><th>D</th><th>E</th><th>F♯</th><th>High G</th><th>High A</th></tr>
+<tr><th>Ratio</th><td>8/9</td><td>1</td><td>9/8</td><td>5/4</td><td>4/3</td><td>3/2</td><td>5/3</td><td>7/4</td><td>2</td></tr>
+<tr id="scale"><th>Hz</th><td>426.7</td><td>480</td><td>540</td><td>600</td><td>640</td><td>720</td><td>800</td><td>840</td><td>960</td></tr></table>
 </section>
-</body></html>
+<section class="screen"><span class="tag">Listening exercise · synthesized sine tones</span>
+<h2>Listen for the pulse between tenors</h2>
+<p>One tenor follows the low A setting above. Move the second slightly sharp and listen for the sound to swell and fade. Bring the slider back to zero to hear unison. These pure tones isolate the beat, without the complex sound of a reed.</p>
+<label for="offset">Second tenor offset · Hz</label><input type="range" id="offset" min="0" max="5" step=".25" value="2">
+<output id="beats">2 beats per second</output><div class="controls"><button id="listen">Play for 6 seconds</button><button id="stop">Stop</button></div>
+<script>
+{
+ const pick=id=>document.getElementById(id);
+ let audio,tones=[],timer;
+ function stopTones(){clearTimeout(timer);for(const tone of tones)tone.stop();tones=[];pick('listen').textContent='Play for 6 seconds'}
+ function update(){
+   const f=Number(pick('ref').value)/2,delta=Number(pick('offset').value);
+   pick('beats').textContent=f+' Hz + '+(f+delta)+' Hz · '+(delta?delta+(delta===1?' beat':' beats')+' per second':'unison');
+   tones.forEach((t,i)=>t.frequency.value=f+i*delta);
+ }
+ pick('listen').onclick=async()=>{
+   stopTones();audio??=new AudioContext();await audio.resume();
+   const gain=audio.createGain(),t=audio.currentTime;
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.045,t+.04);
+   gain.gain.setValueAtTime(.045,t+5.9);gain.gain.linearRampToValueAtTime(0,t+6);
+   gain.connect(audio.destination);
+   tones=[audio.createOscillator(),audio.createOscillator()];update();
+   tones.forEach(tone=>{tone.connect(gain);tone.start()});
+   pick('listen').textContent='Restart';timer=setTimeout(stopTones,6000)
+ };
+ pick('stop').onclick=stopTones;pick('offset').oninput=update;
+ pick('ref').addEventListener('input',update);update();
+}
+</script></section><section id="slide">
+<span class="tag">Great Highland bagpipe · 04 / Dry fitting</span>
+<h2>Make a sliding joint in scrap</h2>
+<p>First answer a mechanical question. Can a wrapped tenon move smoothly and stay where you put it? This enlarged trial uses a dowel and two short blocks. Keep it separate from the sounding parts.</p>
+<svg viewBox="0 0 560 160" role="img" aria-label="Side section of a dry trial with a dowel entering two stacked socket blocks. The insertion line is one inch from its tip.">
+<path d="M240 32H500V62H240ZM240 100H500V130H240Z" fill="#ddba83" stroke="#503d26"/>
+<path d="M370 32V62M370 100V130" stroke="#503d26"/>
+<path d="M32 68H413V94H32Z" fill="#b56839" stroke="#503d26"/>
+<path d="M247 65H411M247 97H411" stroke="#126458" stroke-width="5" stroke-dasharray="4 2"/>
+<path d="M240 48V119" stroke="#112d28" stroke-dasharray="4 3"/>
+<g font-family="Arial" font-size="16"><text x="28" y="52">Dowel</text><text x="250" y="22">Two ¾″ blocks in line</text><text x="37" y="122">1″ witness mark →</text><text x="265" y="153">Wrap · schematic</text></g></svg>
+<p><b>1. Prepare.</b> Use two flat 3 × 3 × ¾ inch hardwood offcuts, a straight ½-inch dowel 6 inches long, waxed hemp, a square, calipers, drill press, 9/16-inch bit, clamps and a backer. Verify actual stock thickness and dowel diameter. Mark each center 1½ inches from two adjacent edges.</p>
+<p><b>2. Bore.</b> Align the reference edges and clamp both pieces to the backer on the drill table. With eye protection and the work secured, bore through both centers in one setup. Stop the spindle before clearing chips or checking fit. Ease the two outside mouths by hand.</p>
+<p><b>3. Fit.</b> Keep the blocks aligned. The nominal bare clearance is 1/16 inch across the diameter. Mark the dowel 1 inch from its end. Wrap the last inch evenly, adding a little hemp at a time. Try the fit after each pass. Remove a layer if it binds.</p>
+<p><b>4. Check.</b> Move the mark to the mouth ten times. Look for catching where the blocks meet, slipping under the dowel’s weight or a displaced wrap. Recheck tomorrow. This checks feel only. A real joint also needs an air seal and a clear bore.</p>
+<small>Actual bore ______ in &nbsp; Dowel ______ in &nbsp; Wraps ______ &nbsp; Next-day fit ______________</small>
+</section>
+<section id="parts">
+<span class="tag">Great Highland bagpipe · 05 / Parts and trials</span>
+<h2>Before turning a drone</h2>
+<p>Use one matching commercial tenor and reed as a reference. Measure the seat with the reed removed. Sketch the shoulder, socket floor, slide overlap at tune and minimum remaining engagement. Keep a caliper, depth gauge, tuner, manometer and pencil beside the set.</p>
+<table><tr><th>Part</th><th>Proposed 2 × 2 stock · in</th><th>Workbook section lengths and bores · in</th></tr>
+<tr><td>Tenor pair</td><td>4 × 10 long</td><td>Each lower 8 / Ø 0.344, upper 9 / Ø 0.563</td></tr>
+<tr><td>Bass</td><td>2 × 10 and 1 × 16 long</td><td>8 / Ø 0.375, 15 / Ø 0.438, 9 / Ø 0.625</td></tr>
+<tr><td>Chanter</td><td>1 × 16½ long</td><td>14½, throat Ø 0.157 to bell Ø 0.800</td></tr>
+<tr><td>Stocks</td><td>5 × 4 long</td><td>2½–3, fit each socket to its pipe</td></tr>
+<tr><td>Blowpipe</td><td>1 × 14 long</td><td>10–12, nominal Ø 0.500 bore</td></tr></table>
+<aside>Buying allowance only. The chanter list uses 16½ inches where the materials sheet gives a 16-inch minimum. The workbook describes the tenor chamber as both 3 and 3⅛ inches. Measure a working example before boring. The chanter also needs a measured taper and hole chart.</aside>
+<h3>Listen as each reed joins</h3>
+<p>Use fitted reference pipes and compatible reeds. With hearing protection, begin with the chanter alone and plug unused outlets. Record low A once steady. Add one tenor and adjust its slide in small steps, maintaining secure engagement. Match the second tenor to the first. Add the bass last. Repeat the opening reading after the set warms.</p>
+<table class="blank"><tr><th>Sounding set</th><th>Pressure · in H₂O</th><th>New voice · Hz</th><th>Low A · Hz</th></tr>
+<tr><td>Chanter</td><td></td><td></td><td></td></tr><tr><td>+ first tenor</td><td></td><td></td><td></td></tr><tr><td>+ second tenor</td><td></td><td></td><td></td></tr><tr><td>+ bass</td><td></td><td></td><td></td></tr></table>
+<small>Workbook rows 5–16, 78–86 · Compare the reed and pressure log before copying the first tenor.</small>
+</section>
+<section id="measure" class="screen"><span class="tag">Measurement · Hz</span><h2>Compare tenor pitch</h2>
+<div class="panel"><div class="controls"><label>Trial A (Hz)<input type="number" id="a" min="0" step="any"></label><label>Trial B (Hz)<input type="number" id="b" min="0" step="any"></label></div>
+<div class="chart" aria-hidden="true">A <i id="first" style="width:0"></i>B <i id="second" style="width:0"></i></div>
+<output id="comparison" data-unit="Hz">Enter two readings to compare them here.</output></div>
+<small>Record both readings on the printed sheet. Values entered here clear when you reload.</small></section><section class="screen" id="files"><h2>Design files</h2><div class="links"><a href="design.md">Design notes</a><a href="assembly-manual.md">Assembly draft</a><a href="family-spec.csv">Design variants</a><a href="bom.csv">Materials</a><a href="cut-list.csv">Proposed cuts</a><a href="validation.csv">Measurement log</a><a href="reed-pressure-validation.csv">Reed and pressure checks</a><a href="sourcing.csv">Parts and suppliers</a><a href="risks.md">Workshop precautions</a><a href="print-packet.pdf">Earlier packet (PDF)</a><a href="resources.md">Reading list</a><a href="drawing-brief.md">Drawing notes</a><a href="great-highland-bagpipe-design-table.xlsx">Workbook · great highland bagpipe design table</a><a href="great-highland-bagpipe-starter.wl">Wolfram source · great highland bagpipe starter</a><a href="drawings/ghb-pressure-interface.svg">Bag connections</a><a href="drawings/ghb-drone-set.svg">Drone sections</a><a href="drawings/ghb-chanter-front.svg">Chanter layout</a><a href="drawings/ghb-system-validation.svg">Test diagram</a></div><p><small>Prototype dimensions and tuning targets still need a physical trial. Keep measured results with the sample.</small></p></section></main>
+<footer>Tony Koop · Heifer Zephyr<a href="#trial">Back to top ↑</a></footer><script>const el = (id) => document.getElementById(id);
+const number = (n) =>
+  Number(n.toFixed(3)).toLocaleString("en-US", { maximumFractionDigits: 3 });
+function compare() {
+  const a = el("a").valueAsNumber,
+    b = el("b").valueAsNumber;
+  const valid = [a, b].every((n) => Number.isFinite(n) && n >= 0);
+  for (const [id, n] of [
+    ["first", a],
+    ["second", b],
+  ])
+    el(id).style.width = valid ? 100 * (n / Math.max(a, b, 1e-12)) + "%" : "0%";
+  const unit = el("comparison").dataset.unit;
+  let result = "Enter two nonnegative readings.";
+  if (valid) {
+    result = "B − A = " + number(b - a) + " " + unit;
+    if (a > 0 && b > 0 && unit === "Hz")
+      result += " · " + number(1200 * (Math.log2(b) - Math.log2(a))) + " cents";
+    else if (a > 0) result += " · " + number(100 * (b / a - 1)) + "%";
+  }
+  el("comparison").textContent = result;
+}
+for (const id of ["a", "b"]) el(id).oninput = compare;
+if (el("ref")) {
+  function tune() {
+    const a = +el("ref").value,
+      f = a / +el("pipe").value,
+      m = el("tuner").valueAsNumber;
+    const L = 13510 / (2 * a);
+    for (const [id, n] of Object.entries({
+      hz: a,
+      chan: a,
+      ten: a / 2,
+      bass: a / 4,
+      cl: L,
+      tl: L,
+      bl: L * 2,
+    }))
+      el(id).textContent = number(n);
+    el("tuning").textContent =
+      "Target " +
+      number(f) +
+      " Hz" +
+      (m > 0 ? " · " + number(1200 * Math.log2(m / f)) + " cents" : "");
+    [8 / 9, 1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 7 / 4, 2].forEach(
+      (v, i) =>
+        (el("scale").cells[i + 1].textContent = Number((a * v).toFixed(1))),
+    );
+  }
+  for (const id of ["ref", "pipe", "tuner"]) el(id).oninput = tune;
+  tune();
+}
+if (el("factor")) {
+  const slider = el("factor"),
+    p = Number(document.querySelector(".model").dataset.power);
+  slider.oninput = () => {
+    const n = Number(slider.value),
+      y = 100 * Math.pow(n / 100, p);
+    el("percent").textContent = n + "%";
+    el("predicted").textContent = y.toFixed(1) + "% of the reference result";
+    el("point").setAttribute("cx", 50 + (n - 80) * 10);
+    el("point").setAttribute("cy", 220 - y);
+  };
+  slider.oninput();
+}
+</script></body></html>
